@@ -1,11 +1,22 @@
 
-// MOBILE NAVIGATION
+
+/* =========================================
+   SENTRYWATCH 24
+   WEBSITE JAVASCRIPT
+========================================= */
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const navCTA = document.querySelector(".nav-cta");
 
 function closeMenu() {
+  if (!menuToggle || !navLinks || !navCTA) return;
+
   menuToggle.classList.remove("active");
   navLinks.classList.remove("active");
   navCTA.classList.remove("active");
@@ -14,34 +25,143 @@ function closeMenu() {
   menuToggle.setAttribute("aria-label", "Open navigation menu");
 }
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.classList.toggle("active");
+if (menuToggle && navLinks && navCTA) {
 
-  navLinks.classList.toggle("active", isOpen);
-  navCTA.classList.toggle("active", isOpen);
+  menuToggle.addEventListener("click", () => {
 
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation menu" : "Open navigation menu"
-  );
-});
+    const isOpen = menuToggle.classList.toggle("active");
 
-// CLOSE MENU WHEN A NAVIGATION LINK IS CLICKED
+    navLinks.classList.toggle("active", isOpen);
+    navCTA.classList.toggle("active", isOpen);
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", closeMenu);
-});
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-// CLOSE MENU WHEN ESCAPE IS PRESSED
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeMenu();
-  }
-});
+  });
 
-// CURRENT YEAR
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
 
-document.getElementById("yr").textContent =
-  new Date().getFullYear();
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+}
+
+
+/* =========================================
+   CURRENT YEAR
+========================================= */
+
+const yearElement = document.getElementById("yr");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+// Replace these with your actual Supabase credentials.
+
+const SUPABASE_URL = "https://jcncpuybdytqxvsxscvf.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_TYd9dZxUzWWdYXZwUTZ1tA_OU0B4EEJ";
+
+
+// Create Supabase client.
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+/* =========================================
+   QUOTE FORM SUBMISSION
+========================================= */
+
+const quoteForm = document.getElementById("quote-form");
+const submitButton = document.getElementById("submit-btn");
+const formStatus = document.getElementById("form-status");
+
+
+if (quoteForm && submitButton && formStatus) {
+
+  quoteForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    // Prevent multiple submissions.
+
+    if (submitButton.disabled) return;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    formStatus.textContent = "";
+    formStatus.className = "";
+
+    // Collect form information.
+
+    const quote = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      facility_type: document.getElementById("facility").value,
+      requirements: document.getElementById("message").value.trim()
+    };
+
+
+    try {
+
+      // Insert quote into Supabase.
+
+      const { error } = await supabaseClient
+        .from("quotes")
+        .insert([quote]);
+
+      if (error) {
+        throw error;
+      }
+
+      // Successful submission.
+
+      formStatus.textContent =
+        "Thank you! Your inquiry has been submitted successfully. Our team will contact you soon.";
+
+      formStatus.classList.add("success");
+
+      quoteForm.reset();
+
+
+    } catch (error) {
+
+      console.error("Quote submission error:", error);
+
+      formStatus.textContent =
+        "Sorry, we couldn't submit your inquiry. Please try again or contact us directly.";
+
+      formStatus.classList.add("error");
+
+
+    } finally {
+
+      // Restore submit button.
+
+      submitButton.disabled = false;
+      submitButton.textContent = "Send Inquiry";
+
+    }
+
+  });
+
+}

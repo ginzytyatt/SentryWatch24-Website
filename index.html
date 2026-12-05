@@ -356,10 +356,10 @@
           </div>
 
 
+          <!-- QUOTE FORM -->
           <div class="contact-form-container">
 
-            <form action="https://formspree.io/f/your-id"
-                  method="POST">
+            <form id="quote-form">
 
               <label for="name">Your Name</label>
               <input
@@ -368,6 +368,7 @@
                 name="name"
                 placeholder="Enter your name"
                 autocomplete="name"
+                maxlength="100"
                 required>
 
               <label for="email">Email Address</label>
@@ -377,6 +378,7 @@
                 name="email"
                 placeholder="Enter your email"
                 autocomplete="email"
+                maxlength="254"
                 required>
 
               <label for="phone">Phone Number</label>
@@ -385,18 +387,20 @@
                 id="phone"
                 name="phone"
                 placeholder="Enter your phone number"
-                autocomplete="tel">
+                autocomplete="tel"
+                maxlength="30"
+                required>
 
               <label for="facility">Facility Type</label>
               <select id="facility" name="facility" required>
                 <option value="">Select facility type</option>
-                <option>Residential</option>
-                <option>Retail / Shopping Centre</option>
-                <option>Sports Facility</option>
-                <option>Office / Commercial</option>
-                <option>Warehouse</option>
-                <option>Construction Site</option>
-                <option>Other</option>
+                <option value="Residential">Residential</option>
+                <option value="Retail / Shopping Centre">Retail / Shopping Centre</option>
+                <option value="Sports Facility">Sports Facility</option>
+                <option value="Office / Commercial">Office / Commercial</option>
+                <option value="Warehouse">Warehouse</option>
+                <option value="Construction Site">Construction Site</option>
+                <option value="Other">Other</option>
               </select>
 
               <label for="message">Tell Us About Your Requirements</label>
@@ -404,11 +408,14 @@
                 id="message"
                 name="message"
                 placeholder="Describe your facility and monitoring requirements..."
+                maxlength="5000"
                 required></textarea>
 
-              <button class="btn" type="submit">
+              <button class="btn" id="submit-btn" type="submit">
                 Send Inquiry
               </button>
+
+              <p id="form-status" role="status" aria-live="polite"></p>
 
             </form>
 
@@ -455,6 +462,10 @@
   </footer>
 
 
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- WEBSITE JAVASCRIPT -->
   <script src="js/script.js"></script>
 
 </body>
