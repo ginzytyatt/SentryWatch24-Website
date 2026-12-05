@@ -73,7 +73,7 @@ if (yearElement) {
 
 // Replace these with your actual Supabase credentials.
 
-const SUPABASE_URL = "https://jcncpuybdytqxvsxscvf.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://jcncpuybdytqxvsxscvf.supabase.co/rest/v1/quotes";
 const SUPABASE_KEY = "sb_publishable_TYd9dZxUzWWdYXZwUTZ1tA_OU0B4EEJ";
 
 
