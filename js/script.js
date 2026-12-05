@@ -1,5 +1,4 @@
 
-
 /* =========================================
    SENTRYWATCH 24
    WEBSITE JAVASCRIPT
@@ -28,19 +27,16 @@ function closeMenu() {
 if (menuToggle && navLinks && navCTA) {
 
   menuToggle.addEventListener("click", () => {
-
     const isOpen = menuToggle.classList.toggle("active");
 
     navLinks.classList.toggle("active", isOpen);
     navCTA.classList.toggle("active", isOpen);
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-
     menuToggle.setAttribute(
       "aria-label",
       isOpen ? "Close navigation menu" : "Open navigation menu"
     );
-
   });
 
   navLinks.querySelectorAll("a").forEach(link => {
@@ -52,7 +48,6 @@ if (menuToggle && navLinks && navCTA) {
       closeMenu();
     }
   });
-
 }
 
 
@@ -71,13 +66,21 @@ if (yearElement) {
    SUPABASE CONFIGURATION
 ========================================= */
 
-// Replace these with your actual Supabase credentials.
+// IMPORTANT:
+// Use your project URL only.
+// Do NOT add /rest/v1 or /quotes here.
 
-const SUPABASE_URL = "https://jcncpuybdytqxvsxscvf.supabase.co/rest/v1/quotes";
-const SUPABASE_KEY = "sb_publishable_TYd9dZxUzWWdYXZwUTZ1tA_OU0B4EEJ";
+const SUPABASE_URL =
+  "https://jcncpuybdytqxvsxscvf.supabase.co";
+
+// Your Supabase publishable key
+const SUPABASE_KEY =
+  "sb_publishable_TYd9dZxUzWWdYXZwUTZ1tA_OU0B4EEJ";
 
 
-// Create Supabase client.
+/* =========================================
+   INITIALIZE SUPABASE
+========================================= */
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -100,8 +103,7 @@ if (quoteForm && submitButton && formStatus) {
 
     event.preventDefault();
 
-    // Prevent multiple submissions.
-
+    // Prevent duplicate submissions
     if (submitButton.disabled) return;
 
     submitButton.disabled = true;
@@ -110,8 +112,7 @@ if (quoteForm && submitButton && formStatus) {
     formStatus.textContent = "";
     formStatus.className = "";
 
-    // Collect form information.
-
+    // Collect form information
     const quote = {
       name: document.getElementById("name").value.trim(),
       email: document.getElementById("email").value.trim(),
@@ -120,11 +121,9 @@ if (quoteForm && submitButton && formStatus) {
       requirements: document.getElementById("message").value.trim()
     };
 
-
     try {
 
-      // Insert quote into Supabase.
-
+      // Save quote in Supabase
       const { error } = await supabaseClient
         .from("quotes")
         .insert([quote]);
@@ -133,15 +132,13 @@ if (quoteForm && submitButton && formStatus) {
         throw error;
       }
 
-      // Successful submission.
-
+      // Successful submission
       formStatus.textContent =
         "Thank you! Your inquiry has been submitted successfully. Our team will contact you soon.";
 
       formStatus.classList.add("success");
 
       quoteForm.reset();
-
 
     } catch (error) {
 
@@ -152,11 +149,9 @@ if (quoteForm && submitButton && formStatus) {
 
       formStatus.classList.add("error");
 
-
     } finally {
 
-      // Restore submit button.
-
+      // Restore submit button
       submitButton.disabled = false;
       submitButton.textContent = "Send Inquiry";
 
@@ -165,3 +160,4 @@ if (quoteForm && submitButton && formStatus) {
   });
 
 }
+
