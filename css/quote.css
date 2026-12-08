@@ -1,0 +1,254 @@
+
+/* =========================================
+   SENTRYWATCH 24 - QUOTE PAGE
+========================================= */
+
+.quote-page {
+  min-height: 85vh;
+  padding: 75px 0 95px;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(59,209,165,.09), transparent 40%),
+    radial-gradient(ellipse at 90% 75%, rgba(77,141,255,.08), transparent 40%),
+    var(--bg);
+}
+
+.back-home {
+  padding: 10px 18px;
+}
+
+.quote-heading {
+  max-width: 750px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.quote-heading h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
+}
+
+.quote-heading h1 span {
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(59,209,165,.15);
+}
+
+.quote-heading .lead {
+  margin-inline: auto;
+}
+
+.quote-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: start;
+  gap: 28px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.quote-sidebar,
+.quote-form-card {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 34px;
+  background: rgba(18,26,48,.92);
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+.quote-sidebar {
+  position: sticky;
+  top: 110px;
+}
+
+.quote-sidebar h2,
+.form-heading h2 {
+  font-size: 1.65rem;
+  margin-bottom: 12px;
+}
+
+.quote-sidebar > p {
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.quote-benefits {
+  display: grid;
+  gap: 17px;
+  margin: 30px 0;
+}
+
+.quote-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.quote-benefits span {
+  color: var(--accent);
+  font-weight: 900;
+  background: rgba(59,209,165,.1);
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.quote-contact {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.quote-contact p {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.quote-contact a {
+  font-size: .9rem;
+  transition: color .2s ease;
+  overflow-wrap: anywhere;
+}
+
+.quote-contact a:hover {
+  color: var(--accent);
+}
+
+.form-heading {
+  margin-bottom: 25px;
+}
+
+.form-heading p {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.quote-form-card form {
+  gap: 17px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 14px;
+  background: #0c1428;
+  border-radius: 10px;
+}
+
+.field textarea {
+  min-height: 155px;
+}
+
+.field small {
+  color: var(--muted);
+  font-size: .76rem;
+}
+
+.submit-quote {
+  width: 100%;
+  justify-content: space-between;
+  padding: 16px 20px;
+  margin-top: 5px;
+}
+
+.submit-quote span:last-child {
+  font-size: 1.25rem;
+  transition: transform .25s ease;
+}
+
+.submit-quote:hover span:last-child {
+  transform: translateX(5px);
+}
+
+.submit-quote:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+#form-status {
+  font-size: .9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#form-status:empty {
+  display: none;
+}
+
+#form-status.success {
+  color: var(--accent);
+  padding: 13px;
+  border: 1px solid rgba(59,209,165,.25);
+  background: rgba(59,209,165,.07);
+  border-radius: 9px;
+}
+
+#form-status.error {
+  color: #ff8585;
+  padding: 13px;
+  border: 1px solid rgba(255,119,119,.25);
+  background: rgba(255,119,119,.06);
+  border-radius: 9px;
+}
+
+@media (max-width: 850px) {
+  .quote-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .quote-page {
+    padding: 55px 0 65px;
+  }
+
+  .quote-heading {
+    margin-bottom: 35px;
+  }
+
+  .quote-sidebar,
+  .quote-form-card {
+    padding: 23px 19px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-heading h1 {
+    letter-spacing: -1px;
+  }
+
+  .navbar {
+    flex-wrap: nowrap;
+  }
+}

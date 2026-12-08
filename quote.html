@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Request a customized remote surveillance and facility monitoring quote from SentryWatch 24.">
+  <title>Request a Quote | SentryWatch 24</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quote.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="brand">SECURE<span>WATCH</span></a>
+      <a href="index.html" class="btn ghost back-home">← Back to Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="quote-page">
+  <div class="wrap">
+
+    <div class="quote-heading reveal">
+      <span class="eyebrow">SENTRYWATCH 24</span>
+      <h1>Let's Build Your <span>Security Solution.</span></h1>
+      <p class="lead">
+        Tell us about your property and monitoring requirements.
+        Our team will review your inquiry and get in touch.
+      </p>
+    </div>
+
+    <div class="quote-layout">
+
+      <aside class="quote-sidebar reveal">
+        <div class="card-icon">🛡️</div>
+        <span class="eyebrow">YOUR FACILITY. OUR PRIORITY.</span>
+        <h2>Let's Get Started.</h2>
+        <p>
+          Every property has different monitoring needs.
+          Share a few details so we can understand what
+          kind of support you require.
+        </p>
+
+        <div class="quote-benefits">
+          <div><span>✓</span> Customized service discussion</div>
+          <div><span>✓</span> Flexible monitoring arrangements</div>
+          <div><span>✓</span> Direct communication</div>
+          <div><span>✓</span> Professional support</div>
+        </div>
+
+        <div class="quote-contact">
+          <p>Prefer to contact us directly?</p>
+          <a href="tel:+447473958798">📞 +44 7473 958798</a>
+          <a href="https://wa.me/447473958798" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <a href="mailto:Secure.watch.info@gmail.com">✉️ Email Us</a>
+        </div>
+      </aside>
+
+      <section class="quote-form-card reveal">
+        <div class="form-heading">
+          <span class="eyebrow">QUOTE REQUEST</span>
+          <h2>Submit Your Details</h2>
+          <p>Fields marked with * are required.</p>
+        </div>
+
+        <form id="quote-form">
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" name="name"
+                placeholder="Enter your full name"
+                autocomplete="name" maxlength="100" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email"
+                placeholder="Enter your email"
+                autocomplete="email" maxlength="254" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel" maxlength="30" required>
+          </div>
+
+          <div class="field">
+            <label for="facility">Facility Type *</label>
+            <select id="facility" name="facility" required>
+              <option value="">Select your facility type</option>
+              <option value="Residential">Residential</option>
+              <option value="Retail / Shopping Centre">Retail / Shopping Centre</option>
+              <option value="Sports Facility">Sports Facility</option>
+              <option value="Office / Commercial">Office / Commercial</option>
+              <option value="Warehouse">Warehouse</option>
+              <option value="Construction Site">Construction Site</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Monitoring Requirements *</label>
+            <textarea id="message" name="message"
+              placeholder="Describe your property, camera setup, monitoring hours and requirements..."
+              maxlength="5000" required></textarea>
+            <small>Provide as much detail as possible to help us understand your requirements.</small>
+          </div>
+
+          <button class="btn submit-quote" id="submit-btn" type="submit">
+            <span>Submit Quote Request</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="form-note">
+          🔒 Your information will only be used to respond to your inquiry.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-content">
+      <a href="index.html" class="brand">Sentry<span>Watch</span> 24</a>
+      <p>Professional remote surveillance and facility monitoring services.</p>
+      <small>&copy; <span id="yr"></span> SentryWatch 24. All rights reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/quote.js"></script>
+</body>
+</html>

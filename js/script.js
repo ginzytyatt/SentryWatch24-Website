@@ -1,13 +1,10 @@
 
 /* =========================================
    SENTRYWATCH 24
-   WEBSITE JAVASCRIPT
+   HOMEPAGE JAVASCRIPT
 ========================================= */
 
-
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
+// MOBILE NAVIGATION
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -25,7 +22,6 @@ function closeMenu() {
 }
 
 if (menuToggle && navLinks && navCTA) {
-
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.classList.toggle("active");
 
@@ -44,16 +40,20 @@ if (menuToggle && navLinks && navCTA) {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  document.addEventListener("click", event => {
+    if (
+      !menuToggle.contains(event.target) &&
+      !navLinks.contains(event.target)
+    ) {
       closeMenu();
     }
   });
 }
 
-
-/* =========================================
-   CURRENT YEAR
-========================================= */
+// CURRENT YEAR
 
 const yearElement = document.getElementById("yr");
 
@@ -61,103 +61,36 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
+// SCROLL REVEAL ANIMATIONS
 
-/* =========================================
-   SUPABASE CONFIGURATION
-========================================= */
+const revealElements = document.querySelectorAll(".reveal");
 
-// IMPORTANT:
-// Use your project URL only.
-// Do NOT add /rest/v1 or /quotes here.
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-const SUPABASE_URL =
-  "https://jcncpuybdytqxvsxscvf.supabase.co";
-
-// Your Supabase publishable key
-const SUPABASE_KEY =
-  "sb_publishable_TYd9dZxUzWWdYXZwUTZ1tA_OU0B4EEJ";
-
-
-/* =========================================
-   INITIALIZE SUPABASE
-========================================= */
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-/* =========================================
-   QUOTE FORM SUBMISSION
-========================================= */
-
-const quoteForm = document.getElementById("quote-form");
-const submitButton = document.getElementById("submit-btn");
-const formStatus = document.getElementById("form-status");
-
-
-if (quoteForm && submitButton && formStatus) {
-
-  quoteForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    // Prevent duplicate submissions
-    if (submitButton.disabled) return;
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
-
-    formStatus.textContent = "";
-    formStatus.className = "";
-
-    // Collect form information
-    const quote = {
-      name: document.getElementById("name").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      phone: document.getElementById("phone").value.trim(),
-      facility_type: document.getElementById("facility").value,
-      requirements: document.getElementById("message").value.trim()
-    };
-
-    try {
-
-      // Save quote in Supabase
-      const { error } = await supabaseClient
-        .from("quotes")
-        .insert([quote]);
-
-      if (error) {
-        throw error;
-      }
-
-      // Successful submission
-      formStatus.textContent =
-        "Thank you! Your inquiry has been submitted successfully. Our team will contact you soon.";
-
-      formStatus.classList.add("success");
-
-      quoteForm.reset();
-
-    } catch (error) {
-
-      console.error("Quote submission error:", error);
-
-      formStatus.textContent =
-        "Sorry, we couldn't submit your inquiry. Please try again or contact us directly.";
-
-      formStatus.classList.add("error");
-
-    } finally {
-
-      // Restore submit button
-      submitButton.disabled = false;
-      submitButton.textContent = "Send Inquiry";
-
-    }
-
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealElements.forEach(element => {
+    element.classList.add("visible");
   });
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
+    }
+  );
 
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
+  });
 }
 
